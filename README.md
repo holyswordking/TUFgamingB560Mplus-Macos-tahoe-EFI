@@ -15,7 +15,7 @@
 | 驱动版本    | Lilu 1.7.3 / WhateverGreen 1.7.2                                             |
 
 **设计方案**：RX 580 作为主显示卡负责屏幕输出，UHD 630 以 headless（无接口）帧缓冲模式运行，专门承担 H.264 / HEVC 硬件编解码。这是黑苹果上「免驱 AMD 独显 + Intel 核显做计算」的经典组合。
-二、最终生效配置速查
+###二、最终生效配置速查
 
 ### （一）核显注入（DeviceProperties → PciRoot(0x0)/Pci(0x2,0x0)）
 
@@ -78,10 +78,10 @@
 | XhciPortLimit           | False |
 
 独显（PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)）另注入了 `PP_PhmSoftPowerPlayTable` 等功耗表与插槽名称属性，用于 RX 580 的功耗管理，本次问题与这部分无关，保持原样
-三、关键改动详解
-1、补回 headless 三个关键属性
+###三、关键改动详解
+###1、补回 headless 三个关键属性
 核显注入把`enable-metal`、`rps-control`、`force-online` 三项，否则VDA 失败。tonymacx86 上「UHD630 headless + RX580 主显示」的经典指南明确要求这三项：`enable-metal=1` 在 Ventura 及更新系统启用 Metal 3，`rps-control=1` 提升核显性能，`force-online=1` 优先使用在线渲染器。三项均以 `AQAAAA==`（即数值 1）注入，最终已注入
-2、注入正确的 board-id
+###2、注入正确的 board-id
 排查发现，虽然机型设为 iMac20,1，但 `PlatformNVRAM > BID` 和 `SMBIOS > BoardProduct` 两个字段都是空的。这导致运行时 `ioreg` 里 board-id 泄漏成了主板真实型号 `TUF GAMING B560M-PLUS`：
 
 ```
